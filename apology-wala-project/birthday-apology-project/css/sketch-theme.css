@@ -1,0 +1,57 @@
+/* SKETCH THEME: light pencil-and-crayon drawing look with rough hatched patches.
+   Loaded after style.css, so delete this file's <link> in index.html to get the old look back.
+   Tweak the patch strength with --hatch and --smudge below. */
+:root{
+  --ink:#5a535e;                       /* graphite pencil */
+  --paper:#fffcf3; --paper-2:#f6f0e2;
+  --pink:#fbe3e6; --peach:#fdebd2; --cream:#fffdf7; --red:#d98a94; --green:#d6ebd8; --beige:#f1ebdd;
+  --hatch:rgba(90,83,94,.2);           /* pencil shading lines */
+  --smudge:.55;                         /* crayon colour patches 0..1 */
+  --font-display:var(--font-hand);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38  0 0 0 0 .33  0 0 0 0 .33  0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+body{background:var(--paper-2)}
+.stage{background:var(--paper);box-shadow:0 10px 40px #5a535e22}
+/* paper grain over everything */
+.stage::after{content:"";position:absolute;inset:0;z-index:55;pointer-events:none;background:var(--grain);mix-blend-mode:multiply;opacity:.55}
+
+/* rough hatched patches + crayon smudges behind every scene */
+.scene{isolation:isolate}
+.scene::before,.scene::after{content:"";position:absolute;inset:-10px;z-index:-1;pointer-events:none;filter:url(#roughBig)}
+.scene::before{
+  background:repeating-linear-gradient(118deg,var(--hatch) 0 1.4px,transparent 1.4px 8px),repeating-linear-gradient(62deg,rgba(90,83,94,.1) 0 1px,transparent 1px 12px);
+  -webkit-mask:radial-gradient(ellipse 24% 15% at 10% 82%,#000 55%,transparent 100%),radial-gradient(ellipse 17% 22% at 92% 28%,#000 50%,transparent 100%),radial-gradient(ellipse 15% 9% at 52% 10%,#000 45%,transparent 100%),radial-gradient(ellipse 12% 14% at 70% 70%,#000 40%,transparent 100%);
+  mask:radial-gradient(ellipse 24% 15% at 10% 82%,#000 55%,transparent 100%),radial-gradient(ellipse 17% 22% at 92% 28%,#000 50%,transparent 100%),radial-gradient(ellipse 15% 9% at 52% 10%,#000 45%,transparent 100%),radial-gradient(ellipse 12% 14% at 70% 70%,#000 40%,transparent 100%)}
+.scene::after{opacity:var(--smudge);
+  background:radial-gradient(ellipse 26% 20% at 18% 24%,#f9c9d1 0,transparent 70%),radial-gradient(ellipse 22% 24% at 84% 74%,#cfe6f2 0,transparent 70%),radial-gradient(ellipse 18% 14% at 60% 30%,#fdeaa8 0,transparent 70%)}
+
+/* soft wobble on boxes so edges look hand-drawn too */
+.btn,.bubble,.banner,.apology-card,.door-label,.cloud,.sun,.mute,.ground{filter:url(#roughSoft)}
+
+/* Scene 1: ruled notebook page */
+#scene-envelope{background:linear-gradient(90deg,transparent 0 11%,#f2a3ae77 11% calc(11% + 1.5px),transparent calc(11% + 1.5px)),repeating-linear-gradient(0deg,transparent 0 29px,#a9c6dc66 29px 30px),var(--paper)}
+.intro-copy,.hint{color:var(--ink)}
+.envelope{filter:drop-shadow(3px 5px 0 #5a535e22)}
+.seal{background:radial-gradient(#ec93a0,#d4707f);color:#fff0f2;border-width:2.5px}
+
+/* Scene 2: rose wall, softened */
+.panel{filter:saturate(.7) brightness(1.12) contrast(.92);background-color:#e7b9c4}
+.panel::after{box-shadow:inset 0 0 60px #fff8}
+.panel.left{box-shadow:3px 0 0 var(--ink),6px 0 14px #5a535e30}.panel.right{box-shadow:-3px 0 0 var(--ink),-6px 0 14px #5a535e30}
+.door-label{border-width:2.5px;box-shadow:3px 4px 0 #5a535e33}
+
+/* Scenes 3-6 */
+#scene-show{background:linear-gradient(#eaf4f6,#fdf3e8 62%)}
+.sun{background:repeating-linear-gradient(45deg,#f1c95f 0 2px,transparent 2px 6px),#fdf1c4;border:2.5px solid var(--ink);box-shadow:none}
+.cloud{background:#fff;border:2.5px solid #8c8594}
+.ground{background:repeating-linear-gradient(135deg,#9ccaa8 0 2px,transparent 2px 9px),repeating-linear-gradient(45deg,#b7d8bf55 0 1px,transparent 1px 14px),var(--green);border-top:3px solid #7f9c88}
+.bubble{border-width:2.5px}
+.banner{border-width:3px;box-shadow:3px 5px 0 #5a535e2e}
+.btn{border-width:2.5px;box-shadow:3px 4px 0 #5a535e55}.btn:hover{background:var(--pink)}
+.apology-card{border-width:3px;box-shadow:4px 6px 0 #5a535e44,0 0 0 12px var(--pink)}
+.apology-card h1{color:#d27783}
+.band .soldier,.car{filter:drop-shadow(2px 3px 0 #5a535e1f)}
+
+/* Scene 7: credits on light paper */
+#scene-credits{background:repeating-linear-gradient(0deg,transparent 0 29px,#a9c6dc55 29px 30px),var(--paper);color:var(--ink)}
+.cr-small{color:#8c8594}.cr-title{color:#d27783}.cr-role{color:#8c8594}.cr-end{color:#e0a46a}
