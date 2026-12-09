@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Very Serious Apology</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/sketch-theme.css">
+</head>
+<body>
+<!-- Wobble filter that gives all the SVG art its hand-drawn look. Remove class "hand" from an element to turn it off. -->
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter><filter id="roughSoft"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><filter id="roughBig" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></svg>
+<main class="stage" id="stage">
+  <button class="mute" id="mute" aria-label="Toggle sound">🔊</button>
+
+  <!-- SCENE 1: hand-drawn envelope (4 layers: back, letter, front pocket, flap) -->
+  <section class="scene active" id="scene-envelope">
+    <div class="intro-copy" data-content="envelopeTitle"></div>
+    <button class="envelope-wrap" id="openEnvelope" aria-label="Open the envelope">
+      <div class="envelope">
+        <svg class="layer hand" viewBox="0 0 300 200"><defs><path id="eb" d="M6 24 L294 20 L296 188 L4 190 Z"/></defs><use href="#eb" fill="#f3b9c4" transform="translate(4 4)"/><use href="#eb" fill="none" stroke="#5a535e" stroke-width="4" stroke-linejoin="round"/></svg>
+        <div class="letter"><svg class="hand" viewBox="0 0 250 170"><defs><path id="lp" d="M4 6 L246 4 L248 166 L3 168 Z"/></defs><use href="#lp" fill="#ffe9d6" transform="translate(3 3)"/><use href="#lp" fill="#fff9ef" stroke="#5a535e" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 30 q40-10 80 0 M30 52 q60-8 120 0 M30 74 q30-8 70 0" fill="none" stroke="#d98a94" stroke-width="3.5" stroke-linecap="round"/><text x="175" y="125" font-size="90" font-weight="700" fill="#d98a94" font-family="Segoe Print,Comic Sans MS,cursive">!</text><path d="M40 125 q-14-18 0-24 q14-6 14 8 q14-14 14 2 q0 14-14 26z" fill="#f48aa0" stroke="#5a535e" stroke-width="3"/></svg></div>
+        <svg class="layer front hand" viewBox="0 0 300 200"><defs><path id="ef1" d="M5 24 L152 112 L4 190 Z"/><path id="ef2" d="M295 20 L152 112 L296 188 Z"/><path id="ef3" d="M4 190 L152 98 L296 188 Z"/></defs><g transform="translate(4 4)"><use href="#ef1" fill="#fad1b9"/><use href="#ef2" fill="#fad1b9"/><use href="#ef3" fill="#f9bfa6"/></g><g fill="none" stroke="#5a535e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><use href="#ef1"/><use href="#ef2"/><use href="#ef3"/></g></svg>
+        <svg class="layer flap hand" viewBox="0 0 300 200"><defs><path id="ef" d="M6 24 L294 20 L152 118 Z"/></defs><use href="#ef" fill="#ea8ea3" transform="translate(4 4)"/><use href="#ef" fill="none" stroke="#5a535e" stroke-width="4" stroke-linejoin="round"/></svg>
+        <div class="seal">♥</div>
+      </div>
+    </button>
+    <p class="hint" data-content="envelopeHint"></p>
+  </section>
+
+  <!-- SCENES 3-6 share one set of actors so the action stays continuous -->
+  <section class="scene" id="scene-show">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    <div class="ground"></div>
+    <div class="parade-title" data-content="paradeTitle"></div>
+    <div class="banner" id="banner"><span data-content="wrongBanner"></span></div>
+    <div class="band" id="band"></div>
+    <div class="car" id="car"><div class="bubble"></div><div id="carArt"></div></div>
+    <div class="caption" id="caption"></div>
+    <div class="balloons" id="balloons"></div>
+    <div class="confetti" id="confetti"></div>
+    <div class="apology-card" id="card">
+      <small data-content="apologyKicker"></small>
+      <h1 data-content="apologyTitle"></h1>
+      <p data-content="apologySubtitle"></p>
+    </div>
+    <button class="btn" id="showCredits" data-content="creditsButton"></button>
+  </section>
+
+  <!-- SCENE 7: credits (filled from CONTENT.credits) -->
+  <section class="scene" id="scene-credits">
+    <div class="credits-window"><div class="credits-roll" id="creditsRoll"></div></div>
+    <button class="btn" id="restart" data-content="replayButton"></button>
+  </section>
+
+  <!-- SCENE 2: rose wall overlay (two door panels) -->
+  <div class="flower-wall" id="wall"><div class="panel left"></div><div class="panel right"></div><div class="door-label" data-content="doorLabel"></div></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
