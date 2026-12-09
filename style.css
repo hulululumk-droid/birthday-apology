@@ -1,0 +1,82 @@
+/* Colours and fonts: change these and everything follows. */
+:root{--ink:#4a3a42;--pink:#f7cbd2;--peach:#fbd3a8;--cream:#fff7eb;--ivory:#fff1e3;--red:#c9606f;--green:#a8d5b5;--beige:#f0dfd0;
+  --font-display:"Georgia","Times New Roman",serif;--font-ui:"Trebuchet MS","Segoe UI",sans-serif;
+  --font-hand:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS","Marker Felt",cursive}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--beige);color:var(--ink);font-family:var(--font-ui)}
+button{font:inherit;cursor:pointer}
+.hand{filter:url(#rough)}
+.stage{position:relative;width:min(100vw,1000px);height:min(680px,100svh);min-height:480px;overflow:hidden;background:linear-gradient(var(--cream),var(--pink));box-shadow:0 18px 60px #6b4a4a30}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}.scene.active{display:block}
+.mute{position:absolute;z-index:60;top:10px;right:10px;border:0;background:#fff8;border-radius:50%;width:38px;height:38px;font-size:18px}
+.btn{position:absolute;z-index:30;left:50%;bottom:4%;transform:translateX(-50%);border:3px solid var(--ink);background:var(--cream);color:var(--ink);padding:14px 26px;border-radius:40px;font-weight:700;letter-spacing:2px;box-shadow:0 5px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .6s;max-width:92%}
+.btn.on{opacity:1;pointer-events:auto}.btn:hover{background:var(--peach)}
+
+/* Scene 1: hand-drawn envelope on dotted paper */
+#scene-envelope{background:radial-gradient(#e7b9c455 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(var(--cream),var(--pink))}
+.intro-copy{position:absolute;top:14%;width:100%;text-align:center;font:700 clamp(15px,3.6vw,26px) var(--font-hand);letter-spacing:.12em;transform:rotate(-1.5deg)}
+.hint{position:absolute;bottom:11%;width:100%;text-align:center;font:700 clamp(13px,2.6vw,17px) var(--font-hand);letter-spacing:.2em;animation:blink 1.4s infinite;margin:0}
+.envelope-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;border:0;background:none;padding:40px;animation:float 3s ease-in-out infinite,wiggle 5s infinite}
+.envelope{position:relative;width:min(320px,72vw);aspect-ratio:3/2;filter:drop-shadow(0 14px 10px #754c5b40)}
+.layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.layer.front{z-index:4}
+.flap{z-index:5;transform-origin:50% 5%;transition:transform .6s,z-index 0s .3s}
+.letter{position:absolute;left:7%;right:7%;top:3%;bottom:6%;z-index:2;transition:transform 1.1s .5s cubic-bezier(.3,1.4,.5,1)}.letter svg{width:100%;height:100%;overflow:visible}
+.seal{position:absolute;z-index:6;left:50%;top:52%;translate:-50% -50%;width:46px;height:44px;border-radius:52% 48% 55% 45%;background:radial-gradient(#e0586b,#a83245);border:3px solid var(--ink);color:#ffd6dc;font:700 22px/38px var(--font-hand);text-align:center;transition:opacity .3s}
+.open.envelope-wrap{animation:none}.open .flap{transform:rotateX(180deg);z-index:1}.open .seal{opacity:0}.open .letter{transform:translateY(-66%) rotate(-3deg)}
+
+/* Scene 2: rose wall (generated SVG art, see tools/make_flower_wall.py) */
+.flower-wall{position:absolute;inset:0;z-index:50;opacity:0;pointer-events:none;display:flex}
+.flower-wall.in{opacity:1;transition:opacity 1.1s}.flower-wall.gone{display:none}
+.panel{width:50%;height:100%;position:relative;background:#b86a7e center/cover}
+.panel.left{background-image:url(../assets/images/flower-left.svg);box-shadow:4px 0 18px #5a2a3a80}
+.panel.right{background-image:url(../assets/images/flower-right.svg);box-shadow:-4px 0 18px #5a2a3a80}
+.panel::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px #7a3a4c88}
+.door-label{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--cream);border:3px solid var(--ink);border-radius:6px 10px 7px 9px;padding:12px 20px;font:700 clamp(12px,3vw,20px) var(--font-hand);letter-spacing:.1em;text-align:center;width:max-content;max-width:86%;box-shadow:0 6px 0 #0003;rotate:-1deg}
+.flower-wall.open .left{transform:translateX(-102%);transition:transform 2.6s cubic-bezier(.7,0,.3,1)}
+.flower-wall.open .right{transform:translateX(102%);transition:transform 2.6s cubic-bezier(.7,0,.3,1)}
+.flower-wall.open .door-label{opacity:0;transition:opacity .3s}
+
+/* Scenes 3-6: the show */
+#scene-show{background:linear-gradient(#fdeee6,#f9d9d6 60%)}
+.sun{position:absolute;top:8%;right:12%;width:12vmin;height:12vmin;border-radius:50%;background:#fbe3a8;box-shadow:0 0 0 2.5vmin #fbe3a855}
+.cloud{position:absolute;height:5vmin;width:16vmin;border-radius:5vmin;background:#fff9;top:20%}.c1{left:8%}.c2{left:60%;top:12%;scale:.7}
+.ground{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--green);border-top:4px solid #86b898}
+.parade-title{position:absolute;top:6%;width:100%;text-align:center;font:700 clamp(15px,3.8vw,28px) var(--font-hand);letter-spacing:.12em;opacity:0;transition:opacity .6s;padding:0 12px}.title-on .parade-title{opacity:1}.final .parade-title{opacity:0}
+.band{position:absolute;left:50%;bottom:17%;translate:-50% 0;display:flex;align-items:flex-end;gap:2vmin;transform:translateX(-125vw);transition:transform 6.5s linear,translate .5s cubic-bezier(.3,1.6,.5,1)}
+.band.in{transform:none}.band.dodge{translate:-82% 0}
+.soldier{width:clamp(70px,17vmin,130px);position:relative}.soldier-svg{width:100%;overflow:visible;display:block;transform-origin:50% 100%}
+.s0 .soldier-svg{scale:.92 1.12}.s1 .soldier-svg{scale:1.22 .95}.s2 .soldier-svg{scale:.8 .8}   /* tall, round, tiny */
+.bubble{position:absolute;left:50%;bottom:100%;margin-bottom:12px;translate:-50% 0;scale:0;transform-origin:50% 100%;z-index:20;background:#fff;border:3px solid var(--ink);border-radius:14px 16px 12px 16px;padding:6px 10px;font:700 clamp(11px,2.6vw,16px) var(--font-hand);width:max-content;max-width:150px;text-align:center;transition:scale .25s cubic-bezier(.3,1.7,.5,1)}
+.bubble.on{scale:1}.bubble::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:9px solid transparent;border-top-color:var(--ink)}
+.note{position:absolute;left:60%;top:0;font-size:22px;color:var(--red);pointer-events:none;animation:noteUp 1.6s ease-out forwards}
+.caption{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:700 clamp(14px,3.4vw,24px) var(--font-hand);letter-spacing:.1em;opacity:0;transition:opacity .2s;padding:0 10px;z-index:25}.caption.on{opacity:1}
+.banner{position:absolute;left:50%;top:-45%;translate:-50% 0;z-index:12;width:min(80%,520px);padding:22px 12px;text-align:center;background:var(--cream);border:4px solid var(--ink);border-radius:8px 12px 7px 11px;font:700 clamp(20px,5.5vw,38px) var(--font-hand);box-shadow:0 8px 0 #0002;transition:top 1.1s cubic-bezier(.3,1.5,.5,1)}
+.banner::before,.banner::after{content:"";position:absolute;top:-34px;width:4px;height:34px;background:var(--ink)}.banner::before{left:12%}.banner::after{right:12%}
+.banner.drop{top:17%}.banner.crumple{top:17%;animation:crumple .9s forwards}
+.car{position:absolute;bottom:13%;left:-50%;width:clamp(170px,38vmin,280px);z-index:14}.car-svg{width:100%;display:block;overflow:visible}
+.car .bubble{bottom:92%;margin-bottom:0}
+.apology-card{position:absolute;left:50%;top:50%;translate:-50% -50%;scale:0;opacity:0;z-index:20;width:min(86%,620px);text-align:center;background:var(--cream);border:5px solid var(--ink);border-radius:18px;padding:5vmin 4vmin;box-shadow:0 10px 0 var(--ink),0 0 0 14px var(--pink)}
+.apology-card small{display:block;font:700 clamp(9px,2vw,12px) var(--font-ui);letter-spacing:.3em}
+.apology-card h1{margin:.2em 0;font:700 clamp(46px,13vw,110px)/1 var(--font-display);color:var(--red)}
+.apology-card p{margin:0;font:700 clamp(12px,3vw,20px) var(--font-display);letter-spacing:.1em}
+.final .apology-card{top:40%;animation:cardIn 1.2s cubic-bezier(.2,1.6,.4,1) forwards}
+.final .band{left:26%;translate:-50% 0;bottom:14%;scale:.75;transform-origin:bottom}.final .car{bottom:12%;scale:.7;transform-origin:bottom right;left:auto;right:4%;animation:none}.final .banner{display:none}.final .bubble{display:none}
+.confetti,.balloons{position:absolute;inset:0;pointer-events:none;z-index:22;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear infinite}
+.balloons i{position:absolute;bottom:-90px;width:46px;height:58px;border-radius:50% 50% 48% 48%;animation:rise 7s ease-in infinite;opacity:.9}.balloons i::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:34px;background:#0003}
+
+/* Soldier faces swap by mood class on #scene-show */
+.f-awk,.f-sorry,.f-shock{display:none}
+.mood-awkward .f-happy,.mood-shock .f-happy,.mood-sorry .f-happy{display:none}
+.mood-awkward .f-awk,.mood-shock .f-shock,.mood-sorry .f-sorry{display:inline}
+
+/* Scene 7: credits */
+#scene-credits{background:#17111a;color:#f3e6e0}
+.credits-window{position:absolute;inset:0 0 14% 0;overflow:hidden;text-align:center;font-family:var(--font-display)}
+.credits-roll{padding:0 8%;transform:translateY(100vh)}
+.cr-small{font:italic 15px var(--font-display);letter-spacing:.15em;margin:80px 0;color:#d9b9b4}
+.cr-title{font:700 clamp(30px,8vw,64px) var(--font-display);letter-spacing:.1em;margin:60px 0 90px;color:var(--pink)}
+.cr-role{font:13px var(--font-ui);letter-spacing:.3em;text-transform:uppercase;color:#b89fa0;margin-top:46px}
+.cr-name{font:700 clamp(18px,4.4vw,30px) var(--font-display);letter-spacing:.12em;margin-top:8px}
+.cr-end{font:700 clamp(30px,8vw,60px) var(--font-display);margin:140px 0 220px;color:var(--peach)}
+@media (max-width:560px){.car{width:150px}.final .car{right:1%}.band{gap:0}.btn{padding:12px 16px;letter-spacing:1px}.bubble{max-width:110px}}
